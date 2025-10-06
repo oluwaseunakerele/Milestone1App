@@ -1,0 +1,113 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|c:\\git\\cst350\\activities\\activity1\\aspcorefirstapp\\aspcorefirstapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|solutionrelative:aspcorefirstapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|c:\\git\\cst350\\activities\\activity1\\aspcorefirstapp\\aspcorefirstapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|solutionrelative:aspcorefirstapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|c:\\git\\cst350\\activities\\activity1\\aspcorefirstapp\\aspcorefirstapp\\views\\home\\contactme.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|solutionrelative:aspcorefirstapp\\views\\home\\contactme.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|c:\\git\\cst350\\activities\\activity1\\aspcorefirstapp\\aspcorefirstapp\\views\\home\\aboutme.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|solutionrelative:aspcorefirstapp\\views\\home\\aboutme.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|c:\\git\\cst350\\activities\\activity1\\aspcorefirstapp\\aspcorefirstapp\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E37E8C2-EE16-4353-AC22-B2ADE97AE3B7}|ASPCoreFirstApp\\ASPCoreFirstApp.csproj|solutionrelative:aspcorefirstapp\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ContactMe.cshtml",
+              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Home\\ContactMe.cshtml",
+              "RelativeDocumentMoniker": "ASPCoreFirstApp\\Views\\Home\\ContactMe.cshtml",
+              "ToolTip": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Home\\ContactMe.cshtml",
+              "RelativeToolTip": "ASPCoreFirstApp\\Views\\Home\\ContactMe.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-02T00:38:29.314Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ASPCoreFirstApp\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ASPCoreFirstApp\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-02T00:35:16.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "ASPCoreFirstApp\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "ASPCoreFirstApp\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-02T00:22:56.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AboutMe.cshtml",
+              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Home\\AboutMe.cshtml",
+              "RelativeDocumentMoniker": "ASPCoreFirstApp\\Views\\Home\\AboutMe.cshtml",
+              "ToolTip": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Home\\AboutMe.cshtml",
+              "RelativeToolTip": "ASPCoreFirstApp\\Views\\Home\\AboutMe.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-02T00:26:18.143Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "ASPCoreFirstApp\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\git\\cst350\\activities\\activity1\\ASPCoreFirstApp\\ASPCoreFirstApp\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "ASPCoreFirstApp\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-02T00:17:29.911Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

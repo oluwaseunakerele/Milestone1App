@@ -1,0 +1,25 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+<h1>Important Messages</h1>
+<p>
+    Due to unforseen circumstance, our famous product's supply chain is having hiccups. Expect delays in the production and delivery of any product you have purchased. There will be no refunds at this time, and we would like to thank you for your patience.
+</p>
+
+@{
+    if (ViewData["Name"] != null)
+    {
+        <h3>Hello @ViewData["Name"]</h3>
+
+        if (ViewData["Personality"] != null)
+        {
+            int mood = Convert.ToInt32(ViewData["Personality"]);
+
+            string response = mood >= 5 ? "I like you, you can stay" : "Eww, why are you here?";
+
+            <h3>@response</h3>
+        }
+    }
+}
