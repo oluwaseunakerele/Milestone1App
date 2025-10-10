@@ -1,7 +1,28 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\git\\cst350\\milestones\\milestone1\\Milestone1App\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\nmcco\\desktop\\cst-350-milestone\\milestones\\milestone1\\milestone1app\\milestone1app\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\nmcco\\desktop\\cst-350-milestone\\milestones\\milestone1\\milestone1app\\milestone1app\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\nmcco\\desktop\\cst-350-milestone\\milestones\\milestone1\\milestone1app\\milestone1app\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\nmcco\\desktop\\cst-350-milestone\\milestones\\milestone1\\milestone1app\\milestone1app\\views\\game\\startgame.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\views\\game\\startgame.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\nmcco\\desktop\\cst-350-milestone\\milestones\\milestone1\\milestone1app\\milestone1app\\views\\account\\registersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\views\\account\\registersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +30,72 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StartGame.cshtml",
+              "DocumentMoniker": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Game\\StartGame.cshtml",
+              "RelativeDocumentMoniker": "Milestone1App\\Views\\Game\\StartGame.cshtml",
+              "ToolTip": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Game\\StartGame.cshtml",
+              "RelativeToolTip": "Milestone1App\\Views\\Game\\StartGame.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T04:09:44.778Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Milestone1App\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Milestone1App\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T04:19:48.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RegisterSuccess.cshtml",
+              "DocumentMoniker": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Account\\RegisterSuccess.cshtml",
+              "RelativeDocumentMoniker": "Milestone1App\\Views\\Account\\RegisterSuccess.cshtml",
+              "ToolTip": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Account\\RegisterSuccess.cshtml",
+              "RelativeToolTip": "Milestone1App\\Views\\Account\\RegisterSuccess.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T04:09:36.335Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Milestone1App\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Milestone1App\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T04:09:26.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Milestone1App\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\nmcco\\Desktop\\CST-350-Milestone\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "Milestone1App\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T04:09:10.022Z",
+              "EditorCaption": ""
             }
           ]
         }
