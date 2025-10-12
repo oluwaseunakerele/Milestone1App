@@ -1,7 +1,7 @@
 # CST-350
 
 **Group Members:** Dorion Boesch, Ian McConihay, Oluwaseun Akerele, Seline Bowens  
-**Date:** ~
+**Date:** 11 Oct 2025
 
 ## Milestone 1: Login and Registration
 
