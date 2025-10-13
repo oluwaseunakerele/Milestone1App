@@ -12,13 +12,19 @@ namespace LoginRegistrationApp.Models
         public byte[] Salt { get; set; }
         public string Groups { get; set; }
 
-        public UserModel(string username, string password)
+        public UserModel()
         {
-            username = username;
-            SetPassword(password);
+            Username = "";
+            PasswordHash = "";
+            Salt = [];
+            Groups = "";
         }
 
-        public UserModel() { }
+        public UserModel(string username, string password)
+        {
+            Username = username;
+            SetPassword(password);
+        }
 
         public void SetPassword(string password)
         {

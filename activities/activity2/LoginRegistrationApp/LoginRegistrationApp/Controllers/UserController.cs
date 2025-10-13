@@ -16,7 +16,6 @@ namespace LoginRegistrationApp.Controllers
 
         public IActionResult ProcessLogin(LoginViewModel model)
         {
-            UserCollection users = new UserCollection();
 
             string Username = model.Username;
             string Password = model.Password;
@@ -53,7 +52,6 @@ namespace LoginRegistrationApp.Controllers
             }
 
             newUser.Groups = newUser.Groups.TrimEnd(',');
-            Console.WriteLine(ServiceStack.Text.JsonSerializer.SerializeToString(newUser));
             users.AddUser(newUser);
 
             return View("Index");

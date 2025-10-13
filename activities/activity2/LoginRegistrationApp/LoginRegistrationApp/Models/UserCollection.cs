@@ -3,25 +3,24 @@ namespace LoginRegistrationApp.Models
 {
     public class UserCollection : IUserManager
     {
-        private List<UserModel> _users;
+        private static List<UserModel> _users;
+        private static int _nextId = 1;
 
         public UserCollection() 
         {
-            _users = new List<UserModel>();
+            _users = [];
             GenerateUserData();
         }
 
         private void GenerateUserData()
         {
-            UserModel user1 = new UserModel();
-            user1.Username = "alice";
-            user1.SetPassword("Wonder123!");
-            user1.Groups = "Admin";
+            UserModel user1 = new("alice", "Wonder123!")
+            {
+                Groups = "Admin"
+            };
             AddUser(user1);
 
-            UserModel user2 = new UserModel();
-            user2.Username = "bob";
-            user2.SetPassword("Builder456!");
+            UserModel user2 = new("bob", "Builder456!");
             user2.Groups = "Users";
             AddUser(user2);
 
@@ -46,7 +45,7 @@ namespace LoginRegistrationApp.Models
 
         public int AddUser(UserModel user)
         {
-            user.Id = _users.Count + 1;
+            user.Id = _nextId++;
             _users.Add(user);
             return user.Id;
         }

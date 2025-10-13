@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoginRegistrationApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a0d83efc653ce1bef38702fadb59a4eacf37447f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+34e4373eafc1edffce86a021f163d2600f625524")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoginRegistrationApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoginRegistrationApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
