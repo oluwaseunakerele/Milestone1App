@@ -7,7 +7,7 @@
 
 - This activity focused on building and connecting a user database within an ASP.NET Core MVC application using SQL Server. The lesson introduced database setup and user management through ADO.NET, including creating tables, inserting data, and performing CRUD operations. It also covered key differences between SQL and T-SQL and the importance of password hashing and salting for security.
 
-[Modified Code](../activity2/LoginRegistrationApp/LoginRegistrationApp/)
+  [Modified Code](../activity2/LoginRegistrationApp/LoginRegistrationApp/)
 
 ### Setting Up a User Database
 
