@@ -7,8 +7,26 @@ namespace LoginRegistrationApp.Controllers
 {
     public class UserController : Controller
     {
-        static UserCollection users = new();
+        UsersDAO users = new();
 
+        [AdminCheckFilter]
+        public IActionResult AdminOnly()
+        {
+            return View();
+        }
+
+        [SessionCheckFilter]
+        public IActionResult MembersOnly()
+        {
+            return View();
+        }
+
+        [SessionCheckFilter]
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Remove("User");
+            return View("Index");
+        }
         public IActionResult Index()
         {
             return View();
@@ -22,8 +40,11 @@ namespace LoginRegistrationApp.Controllers
 
             UserModel userData = new(Username, Password);
 
-            if (users.CheckCredentials(Username, Password) > 0)
+            int id = users.CheckCredentials(Username, Password);
+
+            if (id > 0)
             {
+                userData = users.GetUserById(id);
                 string userJson = ServiceStack.Text.JsonSerializer.SerializeToString(userData);
                 HttpContext.Session.SetString("User", userJson);
                 return View("LoginSuccess", userData);
@@ -54,19 +75,6 @@ namespace LoginRegistrationApp.Controllers
             newUser.Groups = newUser.Groups.TrimEnd(',');
             users.AddUser(newUser);
 
-            return View("Index");
-        }
-
-        [SessionCheckFilter]
-        public IActionResult MembersOnly()
-        {
-            return View();
-        }
-
-        [SessionCheckFilter]
-        public IActionResult Logout()
-        {
-            HttpContext.Session.Remove("User");
             return View("Index");
         }
     }
