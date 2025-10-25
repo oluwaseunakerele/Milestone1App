@@ -7,7 +7,15 @@ namespace LoginRegistrationApp.Controllers
 {
     public class UserController : Controller
     {
-        UsersDAO users = new();
+        //static UserCollection users = new();
+        //UsersDAO users = new();
+
+        private IUserManager users;
+
+        public UserController(IUserManager userManager)
+        {
+            users = userManager;
+        }
 
         [AdminCheckFilter]
         public IActionResult AdminOnly()
