@@ -50,24 +50,25 @@ A custom **`game.css`** file was added to implement sprite-based visuals for the
 ## Screenshots
 
 ### Figure 1: Start Game
-![Start_Game](./Start_Game.PNG)  
+![Start_Game](./media/Start_Game.PNG)  
 - Start Game page where the user selects board size and difficulty before beginning a session.
 
 ### Figure 2: Board Setup
-![Board_Size](./Board_Size.PNG)  
+![Board_Size](./media/Board_Size.PNG)  
 - Generated Minesweeper board after game initialization (5x5 example).
 
 ### Figure 3: Reveal Action
-![Reveal](./Reveal.PNG)  
+![Reveal](./media/Reveal.PNG)  
 - Showing the recursive reveal of non-mine cells and visible neighboring counts.
 
 ### Figure 4: Win Screen
-![You_Win](./You_Win.PNG)  
+![You_Win](./media/You_Win.PNG)  
 - Win page displaying the calculated score and a replay option.
 
 ### Figure 5: Game Over
-![Game_Over](./Game_Over.PNG)  
+![Game_Over](./media/Game_Over.PNG)  
 - Loss screen triggered when a mine is revealed.
+
 
 ---
 
