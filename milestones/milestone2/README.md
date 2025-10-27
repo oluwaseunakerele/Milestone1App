@@ -1,6 +1,6 @@
 # Milestone 2: Playable Game – Minesweeper Web Application
 
-**Group Members:** Dorion Boesch, Ian McConihay, Oluwaseun Akerele, Seline Bowens  
+**Group Members:** Dorion Boesch, Ian McConihay, Seline Bowens  
 **College of Science, Engineering and Technology, Grand Canyon University**  
 **Programming in C# III**  
 **Instructor:** Bradley Mauger  
