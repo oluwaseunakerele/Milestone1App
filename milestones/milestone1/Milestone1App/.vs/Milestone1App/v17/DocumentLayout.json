@@ -3,6 +3,7 @@
   "WorkspaceRootPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\",
   "Documents": [
     {
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -13,12 +14,25 @@
     {
       "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+=======
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+>>>>>>> main
     },
     {
       "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
@@ -27,12 +41,22 @@
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+=======
+>>>>>>> main
       "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|c:\\users\\okumu\\source\\repos\\myproject1\\milestones\\milestone1\\milestone1app\\milestone1app\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F082FA3-43DF-42BA-BE1C-621BFC8B1654}|Milestone1App\\Milestone1App.csproj|solutionrelative:milestone1app\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,7 +66,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
+<<<<<<< HEAD
           "SelectedChildIndex": 4,
+=======
+          "SelectedChildIndex": 2,
+>>>>>>> main
           "Children": [
             {
               "$type": "Bookmark",
@@ -54,6 +82,7 @@
             },
             {
               "$type": "Document",
+<<<<<<< HEAD
               "DocumentIndex": 1,
               "Title": "GameController.cs",
               "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Controllers\\GameController.cs",
@@ -68,11 +97,15 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
+=======
+              "DocumentIndex": 0,
+>>>>>>> main
               "Title": "site.js",
               "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\wwwroot\\js\\site.js",
               "RelativeDocumentMoniker": "Milestone1App\\wwwroot\\js\\site.js",
               "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\wwwroot\\js\\site.js",
               "RelativeToolTip": "Milestone1App\\wwwroot\\js\\site.js",
+<<<<<<< HEAD
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2025-10-30T02:50:40.916Z",
@@ -127,10 +160,16 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-12T04:38:21.622Z",
+=======
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-30T02:50:40.916Z",
+>>>>>>> main
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+<<<<<<< HEAD
               "DocumentIndex": 6,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\ViewModels\\LoginViewModel.cs",
@@ -152,6 +191,89 @@
               "ViewState": "AgIAAC8AAAAAAAAAAAAUwD8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-12T04:38:36.578Z"
+=======
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Program.cs",
+              "RelativeDocumentMoniker": "Milestone1App\\Program.cs",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Program.cs",
+              "RelativeToolTip": "Milestone1App\\Program.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAswD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-30T03:25:28.455Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\appsettings.json",
+              "RelativeDocumentMoniker": "Milestone1App\\appsettings.json",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\appsettings.json",
+              "RelativeToolTip": "Milestone1App\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-17T23:01:12.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\ViewModels\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "Milestone1App\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\ViewModels\\RegisterViewModel.cs",
+              "RelativeToolTip": "Milestone1App\\ViewModels\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T04:38:21.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "Milestone1App\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "Milestone1App\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T04:38:24.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Milestone1App\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Models\\User.cs",
+              "RelativeToolTip": "Milestone1App\\Models\\User.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAUwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T04:38:36.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GameController.cs",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Controllers\\GameController.cs",
+              "RelativeDocumentMoniker": "Milestone1App\\Controllers\\GameController.cs",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Controllers\\GameController.cs",
+              "RelativeToolTip": "Milestone1App\\Controllers\\GameController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAkwAwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T04:40:17.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Milestone1App\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Milestone1App\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAmwI8AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T04:22:28.945Z"
+>>>>>>> main
             }
           ]
         }

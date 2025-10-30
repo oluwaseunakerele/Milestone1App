@@ -1,3 +1,5 @@
+using LoginRegistrationApp.Models;
+
 namespace LoginRegistrationApp
 {
     public class Program
@@ -9,6 +11,10 @@ namespace LoginRegistrationApp
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            // dependency injection
+            builder.Services.AddSingleton<IUserManager, UsersDAO>();
+
+            // session service
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession(options =>
             {

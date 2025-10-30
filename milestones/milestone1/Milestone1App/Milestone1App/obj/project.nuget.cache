@@ -1,6 +1,10 @@
 {
   "version": 2,
+<<<<<<< HEAD
   "dgSpecHash": "NjKQtVJVxns=",
+=======
+  "dgSpecHash": "NhxWmeade00=",
+>>>>>>> main
   "success": true,
   "projectFilePath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
   "expectedPackageFiles": [

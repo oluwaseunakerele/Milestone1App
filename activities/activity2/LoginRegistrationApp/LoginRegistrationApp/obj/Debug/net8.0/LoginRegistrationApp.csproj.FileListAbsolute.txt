@@ -230,3 +230,9 @@ C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\obj
 C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\obj\Debug\net8.0\LoginRegistrationApp.genruntimeconfig.cache
 C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\obj\Debug\net8.0\ref\LoginRegistrationApp.dll
 C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\ServiceStack.Text.dll
+C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\System.Data.SqlClient.dll
+C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\git\cst350\activities\activity2\LoginRegistrationApp\LoginRegistrationApp\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
