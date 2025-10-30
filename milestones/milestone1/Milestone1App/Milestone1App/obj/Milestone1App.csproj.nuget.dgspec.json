@@ -1,15 +1,15 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj": {}
+    "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj": {}
   },
   "projects": {
-    "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj": {
+    "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
+        "projectUniqueName": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
         "projectName": "Milestone1App",
-        "projectPath": "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
+        "projectPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
         "packagesPath": "C:\\Users\\okumu\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\obj\\",
         "projectStyle": "PackageReference",
