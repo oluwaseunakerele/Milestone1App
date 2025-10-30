@@ -15,13 +15,19 @@ namespace Milestone1App
             // Add MVC controllers and views
             builder.Services.AddControllersWithViews();
 
-            // Register EF Core DbContext with SQL Server
+            // Register EF Core DbContext with SQL Server (Docker)
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("Default")));
+                    builder.Configuration.GetConnectionString("DockerConnection")));  // Changed to DockerConnection
 
             // Enable session support (needed for login state)
-            builder.Services.AddSession();
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromMinutes(30);
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
+            });
 
             // Add password hasher for secure password hashing/salting
             builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
@@ -31,6 +37,7 @@ namespace Milestone1App
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
+                app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
 
@@ -39,7 +46,7 @@ namespace Milestone1App
 
             app.UseRouting();
 
-            // No full Identity auth, but keep session + custom check
+            // Session must come before Authorization
             app.UseSession();
 
             app.UseAuthorization();
@@ -50,6 +57,7 @@ namespace Milestone1App
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.Run();
+
         }
     }
 }
