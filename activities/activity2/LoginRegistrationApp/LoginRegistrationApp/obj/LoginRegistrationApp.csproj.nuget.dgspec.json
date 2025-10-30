@@ -57,6 +57,10 @@
             "ServiceStack.Text": {
               "target": "Package",
               "version": "[8.8.0, )"
+            },
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.9.0, )"
             }
           },
           "imports": [

@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Start Game";
+}
+@model GameSettings
+<h2>Start Game</h2>
+<form asp-action="StartGame" method="post">
+    <div>Rows: <input asp-for="Rows" type="number" min="5" max="30" /></div>
+    <div>Cols: <input asp-for="Cols" type="number" min="5" max="30" /></div>
+    <div>
+        Difficulty:
+        <select asp-for="Difficulty" asp-items="Html.GetEnumSelectList<Difficulty>()"></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Start</button>
+</form>

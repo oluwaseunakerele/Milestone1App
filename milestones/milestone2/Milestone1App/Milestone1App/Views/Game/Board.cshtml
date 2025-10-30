@@ -1,0 +1,47 @@
+﻿@model GameState
+@functions {
+    string ClassFor(Cell c)
+    {
+        if (!c.IsRevealed) return "unknown";
+        if (c.IsMine) return "mine";
+        return c.NeighborNumber switch
+        {
+            0 => "empty",
+            1 => "num1",
+            2 => "num2",
+            3 => "num3",
+            4 => "num4",
+            5 => "num5",
+            6 => "num6",
+            7 => "num7",
+            8 => "num8",
+            _ => "empty"
+        };
+    }
+}
+<h3>@Model.Rows x @Model.Cols (@Model.Difficulty)</h3>
+
+<div class="board big">
+    @for (int r = 0; r < Model.Rows; r++)
+    {
+        <div class="board-row">
+            @for (int c = 0; c < Model.Cols; c++)
+            {
+                var cell = Model.Board[r, c];
+                if (cell.IsRevealed)
+                {
+                    <span class="tile @ClassFor(cell)"></span>
+                }
+                else
+                {
+                    <form asp-action="Click" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="r" value="@r" />
+                        <input type="hidden" name="c" value="@c" />
+                        <button type="submit" class="tile unknown" title="reveal"></button>
+                    </form>
+                }
+            }
+        </div>
+    }
+</div>
