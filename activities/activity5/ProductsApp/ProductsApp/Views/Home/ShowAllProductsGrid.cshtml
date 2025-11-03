@@ -1,0 +1,56 @@
+﻿@model IEnumerable<ProductsApp.Models.ProductViewModel>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<div class="container">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="card" style="width: 18rem;">
+                    @if (!string.IsNullOrEmpty(item.ImageURL))
+                    {
+                        <img src="/imgs/@item.ImageURL" alt="Product Image" onerror="this.onerror=null;this.src='/imgs/fileNotFound.jpg';" />
+                    }
+                    else
+                    {
+                        <span>No image available</span>
+                    }
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @Html.DisplayNameFor(modelItem => item.Name)
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </h5>
+
+                        <p class="card-text">
+                            @Html.DisplayNameFor(modelItem => item.Description)
+                            @Html.DisplayFor(modelItem => item.Description)
+                        </p>
+
+                        <p class="card-text">
+                            @Html.DisplayNameFor(modelItem => item.FormattedPrice)
+                            @Html.DisplayFor(modelItem => item.FormattedPrice)
+                        </p>
+
+                        <p class="card-text">
+                            @Html.DisplayNameFor(modelItem => item.FormattedEstimatedTax)
+                            @Html.DisplayFor(modelItem => item.FormattedEstimatedTax)
+                        </p>
+
+                        <p class="card-text">
+                            @Html.DisplayNameFor(modelItem => item.FormattedDateTime)
+                            @Html.DisplayFor(modelItem => item.FormattedDateTime)
+                        </p>
+                        <a href="#" class="btn btn-primary">Details</a>
+                        <a href="#" class="btn btn-primary">Edit</a>
+                        <a href="#" class="btn btn-primary">Delete</a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,174 @@
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using ProductsApp.Models;
+using ProductsApp.Services;
+
+namespace ProductsApp.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly ILogger<HomeController> _logger;
+        private readonly IProductService _ps;
+        private readonly IWebHostEnvironment _wenv;
+        private readonly IConfiguration _config;
+
+        public HomeController(ILogger<HomeController> logger, IProductService ps, IWebHostEnvironment wenv, IConfiguration config)
+        {
+            _logger = logger;
+            _ps = ps;
+            _wenv = wenv;
+            _config = config;
+        }
+
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        // Create
+        public IActionResult ShowCreateProductForm()
+        {
+            ViewBag.Images = GetImageNames();
+
+            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+
+            var productViewModel = new ProductViewModel();
+            productViewModel.CreatedAt = DateTime.Now;
+            return View(productViewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateProduct(ProductViewModel productViewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                if (productViewModel.ImageFile != null)
+                {
+                    productViewModel.ImageURL = await PerformFileUpload(productViewModel);
+                }
+
+                await _ps.AddProduct(productViewModel);
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ViewBag.Images = GetImageNames();
+                ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+                return View("ShowCreateProductForm", productViewModel);
+            }
+        }
+
+        // Read
+        public async Task<IActionResult> ShowAllProducts()
+        {
+            IEnumerable<ProductViewModel> products = await _ps.GetAllProducts();
+            return View(products);
+        }
+
+        public async Task<IActionResult> ShowAllProductsGrid()
+        {
+            ViewBag.Images = GetImageNames();
+            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+            IEnumerable<ProductViewModel> products = await _ps.GetAllProducts();
+            return View(products);
+        }
+
+        public async Task<IActionResult> ShowProduct(int id)
+        {
+            ProductViewModel product = await _ps.GetProductById(id);
+            return View(product);
+        }
+
+        // Update
+        public async Task<IActionResult> ShowUpdateProductForm(int id)
+        {
+            ViewBag.Images = GetImageNames();
+            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+            ProductViewModel product = await _ps.GetProductById(id);
+            return View(product);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateProduct(ProductViewModel product)
+        {
+            if (ModelState.IsValid)
+            {
+                if (product.ImageFile != null)
+                {
+                    product.ImageURL = await PerformFileUpload(product);
+                }
+
+                await _ps.UpdateProduct(product);
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ViewBag.Images = GetImageNames();
+                ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+                return View("ShowUpdateProductForm", product);
+            }
+        }
+
+        // Delete
+        public async Task<IActionResult> DeleteProduct(string id)
+        {
+            await _ps.DeleteProduct(id);
+            return RedirectToAction("ShowAllProducts");
+        }
+
+        // Search
+        public IActionResult ShowSearchForm()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> SearchForProducts(SearchFor searchFor)
+        {
+            List<ProductViewModel> searchResults = [.. await _ps.SearchForProducts(searchFor)];
+            ViewBag.SearchTerm = searchFor.SearchTerm;
+            ViewBag.InTitle = searchFor.InTitle;
+            ViewBag.InDescription = searchFor.InDescription;
+            
+            return View(searchResults);
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+        // Helper Functions
+        private List<string> GetImageNames()
+        {
+            string imgsFolderpath = Path.Combine(_wenv.WebRootPath, "imgs");
+
+            if (!Directory.Exists(imgsFolderpath))
+            {
+                Directory.CreateDirectory(imgsFolderpath);
+            }
+            return [.. Directory.EnumerateFiles(imgsFolderpath).Select(fileName => Path.GetFileName(fileName))];
+        }
+
+        private async Task<string> PerformFileUpload(ProductViewModel productViewModel)
+        {
+            string uniqueFileName = "";
+            if (productViewModel.ImageFile != null && productViewModel.ImageFile.Length > 0)
+            {
+                string uploadFolder = Path.Combine(_wenv.WebRootPath, "imgs");
+                uniqueFileName = Guid.NewGuid().ToString() + "_" + productViewModel.ImageFile.FileName;
+                string filePath = Path.Combine(uploadFolder, uniqueFileName);
+
+                using var filestream = new FileStream(filePath, FileMode.Create);
+                await productViewModel.ImageFile.CopyToAsync(filestream);
+            }
+
+            return uniqueFileName;
+        }
+    }
+}

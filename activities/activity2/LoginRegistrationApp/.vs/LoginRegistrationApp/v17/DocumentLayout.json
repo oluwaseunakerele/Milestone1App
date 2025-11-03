@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\models\\usercollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\models\\usercollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\models\\usermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\models\\usermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/Test/True/SqlTable/dbo.users.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
@@ -24,10 +28,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\models\\usersdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\models\\usersdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\models\\usermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|solutionrelative:loginregistrationapp\\models\\usermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{33F69A52-AACC-4FBA-AC8D-9712FFAC8EE8}|LoginRegistrationApp\\LoginRegistrationApp.csproj|c:\\git\\cst350\\activities\\activity2\\loginregistrationapp\\loginregistrationapp\\views\\user\\adminonly.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -58,6 +58,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "LoginRegistrationApp\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Controllers\\UserController.cs",
+              "RelativeToolTip": "LoginRegistrationApp\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T00:39:16.895Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Program.cs",
               "RelativeDocumentMoniker": "LoginRegistrationApp\\Program.cs",
@@ -65,8 +78,7 @@
               "RelativeToolTip": "LoginRegistrationApp\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-24T22:36:42.464Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T22:36:42.464Z"
             },
             {
               "$type": "Document",
@@ -76,13 +88,13 @@
               "RelativeDocumentMoniker": "LoginRegistrationApp\\Models\\UserCollection.cs",
               "ToolTip": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Models\\UserCollection.cs",
               "RelativeToolTip": "LoginRegistrationApp\\Models\\UserCollection.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwB4AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-24T22:36:37.159Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "dbo.users.sql",
               "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/Test/True/SqlTable/dbo.users.sql",
               "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/Test/True/SqlTable/dbo.users.sql",
@@ -91,7 +103,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "LoginRegistrationApp\\Views\\Shared\\_Layout.cshtml",
@@ -127,7 +139,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 2,
               "Title": "UserModel.cs",
               "DocumentMoniker": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Models\\UserModel.cs",
               "RelativeDocumentMoniker": "LoginRegistrationApp\\Models\\UserModel.cs",
@@ -136,18 +148,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-18T00:57:55.589Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "LoginRegistrationApp\\Controllers\\UserController.cs",
-              "ToolTip": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Controllers\\UserController.cs",
-              "RelativeToolTip": "LoginRegistrationApp\\Controllers\\UserController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T00:39:16.895Z"
             },
             {
               "$type": "Document",
@@ -163,7 +163,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "UsersDAO.cs",
               "DocumentMoniker": "C:\\git\\cst350\\activities\\activity2\\LoginRegistrationApp\\LoginRegistrationApp\\Models\\UsersDAO.cs",
               "RelativeDocumentMoniker": "LoginRegistrationApp\\Models\\UsersDAO.cs",
