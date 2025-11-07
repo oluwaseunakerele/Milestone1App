@@ -11,11 +11,7 @@
         "projectName": "Milestone1App",
         "projectPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
         "packagesPath": "C:\\Users\\okumu\\.nuget\\packages\\",
-<<<<<<< HEAD
         "outputPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\obj\\",
-=======
-        "outputPath": "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\obj\\",
->>>>>>> main
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

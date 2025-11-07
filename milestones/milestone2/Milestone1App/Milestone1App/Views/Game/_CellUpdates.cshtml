@@ -1,0 +1,70 @@
+﻿@model List<Milestone1App.Models.Cell>
+
+@foreach (var cell in Model)
+{
+    <div class="cell-update" data-row="@cell.Row" data-col="@cell.Col">
+        @if (cell.IsRevealed)
+        {
+            @* Revealed - show sprite only *@
+            @if (cell.IsMine)
+            {
+                <span class="tile mine"></span>
+            }
+            else if (cell.NeighborNumber > 0)
+            {
+                <span class="tile num@(cell.NeighborNumber)"></span>
+            }
+            else
+            {
+                <span class="tile empty"></span>
+            }
+        }
+        else
+        {
+            @* Unrevealed - show button only *@
+            @if (cell.IsFlagged)
+            {
+                <button type="button"
+                        class="tile flag"
+                        data-row="@cell.Row"
+                        data-col="@cell.Col"
+                        data-flagged="true"
+                        data-game-id="@ViewBag.GameId">
+                </button>
+            }
+            else
+            {
+                <button type="button"
+                        class="tile unknown"
+                        data-row="@cell.Row"
+                        data-col="@cell.Col"
+                        data-flagged="false"
+                        data-game-id="@ViewBag.GameId">
+                </button>
+            }
+        }
+    </div>
+}
+
+@* Display game over message if game ended *@
+@if (ViewBag.GameOver == true)
+{
+    <div class="game-status" data-status="@(ViewBag.IsWin == true ? "won" : "gameover")">
+        @if (ViewBag.IsWin == true)
+        {
+            <div class="alert alert-success">
+                <strong>Congratulations!</strong> You won the game!
+                <br />
+                <a href="@Url.Action("Win", new { id = ViewBag.GameId })" class="btn btn-success mt-2">View Results</a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                <strong>Game Over!</strong> You hit a mine!
+                <br />
+                <a href="@Url.Action("Loss", new { id = ViewBag.GameId })" class="btn btn-danger mt-2">Try Again</a>
+            </div>
+        }
+    </div>
+}

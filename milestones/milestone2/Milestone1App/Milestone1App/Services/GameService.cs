@@ -11,10 +11,17 @@ namespace Milestone1App.Services
         GameState? Get(int id);
 
         /// Reveals a cell at row r, col c, updating game state and win/lose as needed.
-        void Reveal(int id, int r, int c);
+        /// Returns list of cells that were affected (for AJAX partial updates).
+        List<Cell> Reveal(int id, int r, int c);
+
+        // Toggles flag on a cell. Returns the updated cell.
+        Cell ToggleFlag(int id, int r, int c);
 
         /// Computes a score based on time, board size, and difficulty.
         int ComputeScore(GameState g);
+
+        /// Reveals all mines (for game over display).
+        void RevealAllMines(int id);
     }
 
     public class GameService : IGameService
@@ -22,7 +29,7 @@ namespace Milestone1App.Services
         // In-memory store of games by integer id.
         // If this is a singleton and can be hit by multiple requests at once,
         // consider ConcurrentDictionary for thread safety.
-        private readonly Dictionary<int, GameState> _games = [];
+        private readonly Dictionary<int, GameState> _games = new Dictionary<int, GameState>();
 
         // Simple auto-increment id for new games.
         private int _nextId = 1;
@@ -30,7 +37,7 @@ namespace Milestone1App.Services
         public GameState Start(GameSettings settings, string owner)
         {
             // Create and initialize a new game.
-            GameState g = new()
+            GameState g = new GameState
             {
                 Id = _nextId++,
                 OwnerUsername = owner,
@@ -38,7 +45,7 @@ namespace Milestone1App.Services
                 Cols = settings.Cols,
                 Difficulty = settings.Difficulty,
                 Board = new Cell[settings.Rows, settings.Cols],
-                // Ensure your GameState has StartTime or StartedUtc set here
+
                 StartTime = DateTime.UtcNow
             };
 
@@ -47,7 +54,15 @@ namespace Milestone1App.Services
             {
                 for (int c = 0; c < settings.Cols; c++)
                 {
-                    g.Board[r, c] = new Cell();
+                    g.Board[r, c] = new Cell
+                    {
+                        Row = r,
+                        Col = c,
+                        IsMine = false,  
+                        IsRevealed = false,
+                        IsFlagged = false,
+                        NeighborNumber = 0
+                    };
                 }
             }
 
@@ -60,6 +75,8 @@ namespace Milestone1App.Services
             };
             g.MineCount = mines;
 
+            Console.WriteLine($"Placing {mines} mines on {settings.Rows}x{settings.Cols} board");
+
             // Place mines at random empty cells.
             var rand = new Random();
             int placed = 0;
@@ -71,6 +88,7 @@ namespace Milestone1App.Services
                 {
                     g.Board[r, c].IsMine = true;
                     placed++;
+                    Console.WriteLine($"Placed mine at [{r},{c}]");
                 }
             }
 
@@ -119,25 +137,31 @@ namespace Milestone1App.Services
         /// <param name="id">Id of the game being updated.</param>
         /// <param name="r">Row of the cell that was clicked.</param>
         /// <param name="c">Column of the cell that was clicked.</param>
-        public void Reveal(int id, int r, int c)
+        /// <returns>List of cells that were revealed</returns>
+        public List<Cell> Reveal(int id, int r, int c)
         {
+            var affectedCells = new List<Cell>();
             var g = Get(id);
-            if (g == null || g.IsOver) return;
+            if (g == null || g.IsOver) 
+                return affectedCells;
 
             var cell = g.Board[r, c];
 
-            // No work if already revealed
-            if (cell.IsRevealed) return;
+            // No work if already revealed or flagged 
+            if (cell.IsRevealed || cell.IsFlagged) 
+                return affectedCells;
 
             // Reveal current cell
+            cell.IsFlagged = false;
             cell.IsRevealed = true;
+            affectedCells.Add(cell);
 
             // If it is a mine, instant loss
             if (cell.IsMine)
             {
                 g.IsOver = true;
                 g.IsWin = false;
-                return;
+                return affectedCells;
             }
 
             // Count a safe reveal
@@ -158,9 +182,10 @@ namespace Milestone1App.Services
                         if (rr >= 0 && cc >= 0 && rr < g.Rows && cc < g.Cols)
                         {
                             var n = g.Board[rr, cc];
-                            if (!n.IsRevealed && !n.IsMine)
+                            if (!n.IsRevealed && !n.IsMine && !n.IsFlagged)
                             {
-                                Reveal(id, rr, cc);
+                                var nestedCells = Reveal(id, rr, cc);
+                                affectedCells.AddRange(nestedCells);
                             }
                         }
                     }
@@ -173,6 +198,52 @@ namespace Milestone1App.Services
             {
                 g.IsOver = true;
                 g.IsWin = true;
+            }
+            return affectedCells;
+        }
+
+        /// <summary>
+        /// Toggles the flag state on a cell (for right-click functionality).
+        /// </summary>
+        /// <param name="id">Game id</param>
+        /// <param name="r">Row of the cell</param>
+        /// <param name="c">Column of the cell</param>
+        /// <returns>The updated cell</returns>
+        public Cell ToggleFlag(int id, int r, int c)
+        {
+            var g = Get(id);
+            if (g == null || g.IsOver)
+                return null;
+
+            var cell = g.Board[r, c];
+
+            // Can only flag unrevealed cells
+            if (!cell.IsRevealed)
+            {
+                cell.IsFlagged = !cell.IsFlagged;
+            }
+
+            return cell;
+        }
+
+        /// <summary>
+        /// Reveals all mines on the board (called when game is over).
+        /// </summary>
+        /// <param name="id">Game id</param>
+        public void RevealAllMines(int id)
+        {
+            var g = Get(id);
+            if (g == null) return;
+
+            for (int r = 0; r < g.Rows; r++)
+            {
+                for (int c = 0; c < g.Cols; c++)
+                {
+                    if (g.Board[r, c].IsMine)
+                    {
+                        g.Board[r, c].IsRevealed = true;
+                    }
+                }
             }
         }
 

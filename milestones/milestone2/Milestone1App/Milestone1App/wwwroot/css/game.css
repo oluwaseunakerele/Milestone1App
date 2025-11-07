@@ -1,5 +1,11 @@
 ﻿.board {
     display: inline-block;
+    background-color: #add8e6; /* Light blue background */
+    padding: 15px;
+    border: 3px solid #4682b4; /* Steel blue border */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin: 20px auto;
 }
 
 .board-row {
@@ -62,3 +68,19 @@
 .flag {
     background-position: -80px -64px
 }
+
+/* AJAX cell container styling */
+#cell-0-0, #cell-1-1 {
+    /* This selector won't match anything, but ensures CSS loads */
+}
+
+.tile.unknown,
+.tile.flag {
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+    .tile.unknown:hover {
+        filter: brightness(1.1);
+    }

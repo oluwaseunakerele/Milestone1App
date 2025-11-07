@@ -5805,19 +5805,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-<<<<<<< HEAD
-      "projectUniqueName": "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
-      "projectName": "Milestone1App",
-      "projectPath": "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
-      "packagesPath": "C:\\Users\\okumu\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\okumu\\Source\\Repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\obj\\",
-=======
       "projectUniqueName": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
       "projectName": "Milestone1App",
       "projectPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\Milestone1App.csproj",
       "packagesPath": "C:\\Users\\okumu\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\obj\\",
->>>>>>> main
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -5898,13 +5890,5 @@
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "Undefined",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Problem reading the cache file C:\\Users\\okumu\\source\\repos\\MyProject1\\milestones\\milestone1\\Milestone1App\\Milestone1App\\obj\\project.nuget.cache : '<' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 2 | BytePositionInLine: 0."
-    }
-  ]
+  }
 }
