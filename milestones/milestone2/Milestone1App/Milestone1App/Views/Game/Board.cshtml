@@ -1,34 +1,26 @@
 ﻿@model GameState
-
 @{
     ViewData["Title"] = "Minesweeper - Play";
 }
-<!-- Timestamp Section -->
+
 <div class="text-center mb-3">
-    <h4>The time is @ViewBag.PageLoadTime</h4>
+    <h4 id="timestamp">Last updated: @DateTime.Now.ToLongTimeString()</h4>
 </div>
 
-<!-- Game Info Header -->
 <h3 class="text-center">@Model.Rows x @Model.Cols (@Model.Difficulty)</h3>
+<div id="gameStatus" class="text-center mb-2"></div>
 
-<!-- Game Status Messages (populated by AJAX) -->
-<div id="gameStatus"></div>
-
-<!-- Game Board -->
-<div class="board">
+<div id="board" class="board text-center">
     @for (int r = 0; r < Model.Rows; r++)
     {
         <div class="board-row">
             @for (int c = 0; c < Model.Cols; c++)
             {
                 var cell = Model.Board[r, c];
-
-                @* Wrap each cell in a container div for AJAX updates *@
-                <div id="cell-@r-@c" style="display: inline-block;">
+                <div id="cell-@r-@c" style="display:inline-block;">
                     @if (cell.IsRevealed)
                     {
-                        @* Revealed cells show their state using sprite classes *@
-                        @if (cell.IsMine)
+                        if (cell.IsMine)
                         {
                             <span class="tile mine"></span>
                         }
@@ -43,8 +35,7 @@
                     }
                     else
                     {
-                        @* Unrevealed cells are clickable with data attributes for AJAX *@
-                        @if (cell.IsFlagged)
+                        if (cell.IsFlagged)
                         {
                             <button type="button"
                                     class="tile flag"
@@ -71,15 +62,87 @@
     }
 </div>
 
-<!-- New Game Button -->
 <div class="mt-3 text-center">
     <a href="@Url.Action("StartGame")" class="btn btn-primary">New Game</a>
 </div>
 
 @section Scripts {
-    <!-- Include jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <!-- Include our custom game handler JavaScript -->
-    <script src="~/js/gameHandler.js"></script>
+    <script>
+        $(document).ready(function () {
+            attachHandlers();
+        });
+
+        function attachHandlers() {
+            $(".tile.unknown, .tile.flag")
+                .off("click contextmenu")
+                .on("click", function () {
+                    var btn = $(this);
+                    if (btn.data("flagged")) return; // ignore left click on flagged cells
+                    sendLeftClick(btn);
+                })
+                .on("contextmenu", function (e) {
+                    e.preventDefault();
+                    sendRightClick($(this));
+                });
+        }
+
+        function sendLeftClick(btn) {
+            var id = btn.data("game-id");
+            var r = btn.data("row");
+            var c = btn.data("col");
+
+            $.ajax({
+                url: "/Game/CellClick",
+                type: "POST",
+                data: { id: id, r: r, c: c },
+                success: function (html) {
+                    applyCellUpdates(html);
+                    updateTimestamp();
+                    attachHandlers();
+                    checkGameStatus(id);
+                }
+            });
+        }
+
+        function sendRightClick(btn) {
+            var id = btn.data("game-id");
+            var r = btn.data("row");
+            var c = btn.data("col");
+
+            $.ajax({
+                url: "/Game/ToggleFlag",
+                type: "POST",
+                data: { id: id, r: r, c: c },
+                success: function (html) {
+                    $("#cell-" + r + "-" + c).html(html);
+                    updateTimestamp();
+                    attachHandlers();
+                }
+            });
+        }
+
+        function applyCellUpdates(html) {
+            var wrapper = $("<div>").html(html);
+            wrapper.find(".cell-update").each(function () {
+                var update = $(this);
+                var r = update.data("row");
+                var c = update.data("col");
+                $("#cell-" + r + "-" + c).html(update.html());
+            });
+        }
+
+        function updateTimestamp() {
+            $("#timestamp").text("Last updated: " + new Date().toLocaleTimeString());
+        }
+
+        function checkGameStatus(gameId) {
+            $.getJSON("/Game/CheckStatus", { id: gameId }, function (data) {
+                if (data.gameOver) {
+                    window.location.href = data.redirectUrl;
+                }
+            });
+        }
+    </script>
 }

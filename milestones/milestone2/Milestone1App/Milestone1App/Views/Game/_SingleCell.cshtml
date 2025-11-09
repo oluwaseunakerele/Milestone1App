@@ -1,61 +1,36 @@
 ﻿@model Milestone1App.Models.Cell
 
 @if (Model.IsRevealed)
-
 {
-
-    @* REVEALED STATE - Only show sprite, never button *@
-
-    @if (Model.IsMine)
-
+    if (Model.IsMine)
     {
-
         <span class="tile mine"></span>
-
     }
-
     else if (Model.NeighborNumber > 0)
-
     {
-
         <span class="tile num@(Model.NeighborNumber)"></span>
-
     }
-
     else
-
     {
-
         <span class="tile empty"></span>
-
     }
-
 }
-
 else
-
 {
-
-    @* UNREVEALED STATE - Only show button, never sprite *@
-
-    @if (Model.IsFlagged)
-
+    if (Model.IsFlagged)
     {
-
         <button type="button"
                 class="tile flag"
                 data-row="@Model.Row"
                 data-col="@Model.Col"
                 data-flagged="true"
-                data-game-id="@ViewBag.GameId">
+                data-game-id="@ViewBag.GameId"
+                aria-label="Flagged cell">
+            &#9873; <!-- Unicode red flag icon -->
         </button>
-
     }
-
     else
-
     {
-
         <button type="button"
                 class="tile unknown"
                 data-row="@Model.Row"
@@ -63,7 +38,5 @@ else
                 data-flagged="false"
                 data-game-id="@ViewBag.GameId">
         </button>
-
     }
-
 }
