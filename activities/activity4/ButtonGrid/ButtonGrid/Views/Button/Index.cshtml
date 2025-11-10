@@ -7,12 +7,14 @@
 	<div class="container">
 		@for (int i = 0; i < Model.Count(); i++)
 		{
+			if (i % 5 == 0)
+			{
+				<div style="width: 100%;"></div>
+			}
+
 			var button = Model.ElementAt(i);
 			<div class="game-button" data-id="@button.Id">
-				<button type="submit" name="id" value="@button.Id">
-					<img src="/img/@button.ButtonImage" alt="Button" />
-					<div>@button.Id, @button.ButtonState</div>
-				</button>
+				@Html.Partial("_Button", button)
 			</div>
 		}
 	</div>
@@ -24,4 +26,30 @@
 else
 {
 	<div>Not all buttons are the same. Continue matching.</div>
+}
+
+@section Scripts {
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script>
+		$(document).ready(function () {
+			$(document).on('click', '.game-button button', function (e) {
+				e.preventDefault();
+				var btnId = $(this).val();
+				alert(`The Button click event is being handled by AJAX instead of the form submit. You clicked item ${btnId}.`);
+				$.ajax({
+					type: "POST",
+					url: "/Button/PartialPageUpdate",
+					data: { id: btnId },
+					success: function (data) {
+						alert(data);
+						var btnDiv = $(`.game-button[data-id='${btnId}']`);
+						btnDiv.html(data);
+					},
+					error: function (xhr, status, error) {
+						console.error(`An error occurred: ${error}`);
+					}
+				})
+			})
+		});
+	</script>
 }
