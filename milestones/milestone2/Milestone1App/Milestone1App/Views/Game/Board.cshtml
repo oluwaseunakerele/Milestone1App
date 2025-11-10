@@ -1,47 +1,85 @@
 ﻿@model GameState
-@functions {
-    string ClassFor(Cell c)
-    {
-        if (!c.IsRevealed) return "unknown";
-        if (c.IsMine) return "mine";
-        return c.NeighborNumber switch
-        {
-            0 => "empty",
-            1 => "num1",
-            2 => "num2",
-            3 => "num3",
-            4 => "num4",
-            5 => "num5",
-            6 => "num6",
-            7 => "num7",
-            8 => "num8",
-            _ => "empty"
-        };
-    }
-}
-<h3>@Model.Rows x @Model.Cols (@Model.Difficulty)</h3>
 
-<div class="board big">
+@{
+    ViewData["Title"] = "Minesweeper - Play";
+}
+<!-- Timestamp Section -->
+<div class="text-center mb-3">
+    <h4>The time is @ViewBag.PageLoadTime</h4>
+</div>
+
+<!-- Game Info Header -->
+<h3 class="text-center">@Model.Rows x @Model.Cols (@Model.Difficulty)</h3>
+
+<!-- Game Status Messages (populated by AJAX) -->
+<div id="gameStatus"></div>
+
+<!-- Game Board -->
+<div class="board">
     @for (int r = 0; r < Model.Rows; r++)
     {
         <div class="board-row">
             @for (int c = 0; c < Model.Cols; c++)
             {
                 var cell = Model.Board[r, c];
-                if (cell.IsRevealed)
-                {
-                    <span class="tile @ClassFor(cell)"></span>
-                }
-                else
-                {
-                    <form asp-action="Click" method="post" style="display:inline;">
-                        <input type="hidden" name="id" value="@Model.Id" />
-                        <input type="hidden" name="r" value="@r" />
-                        <input type="hidden" name="c" value="@c" />
-                        <button type="submit" class="tile unknown" title="reveal"></button>
-                    </form>
-                }
+
+                @* Wrap each cell in a container div for AJAX updates *@
+                <div id="cell-@r-@c" style="display: inline-block;">
+                    @if (cell.IsRevealed)
+                    {
+                        @* Revealed cells show their state using sprite classes *@
+                        @if (cell.IsMine)
+                        {
+                            <span class="tile mine"></span>
+                        }
+                        else if (cell.NeighborNumber > 0)
+                        {
+                            <span class="tile num@(cell.NeighborNumber)"></span>
+                        }
+                        else
+                        {
+                            <span class="tile empty"></span>
+                        }
+                    }
+                    else
+                    {
+                        @* Unrevealed cells are clickable with data attributes for AJAX *@
+                        @if (cell.IsFlagged)
+                        {
+                            <button type="button"
+                                    class="tile flag"
+                                    data-row="@r"
+                                    data-col="@c"
+                                    data-flagged="true"
+                                    data-game-id="@Model.Id">
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="tile unknown"
+                                    data-row="@r"
+                                    data-col="@c"
+                                    data-flagged="false"
+                                    data-game-id="@Model.Id">
+                            </button>
+                        }
+                    }
+                </div>
             }
         </div>
     }
 </div>
+
+<!-- New Game Button -->
+<div class="mt-3 text-center">
+    <a href="@Url.Action("StartGame")" class="btn btn-primary">New Game</a>
+</div>
+
+@section Scripts {
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Include our custom game handler JavaScript -->
+    <script src="~/js/gameHandler.js"></script>
+}

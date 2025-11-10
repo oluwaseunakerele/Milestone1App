@@ -22,7 +22,7 @@ namespace Milestone1App
             // Register EF Core DbContext with SQL Server
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("Default")));
+                    builder.Configuration.GetConnectionString("DockerConnection")));
 
             // Enable session support (needed for login state)
             builder.Services.AddSession();
