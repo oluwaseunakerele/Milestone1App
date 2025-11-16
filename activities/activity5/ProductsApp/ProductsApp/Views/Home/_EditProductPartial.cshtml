@@ -1,0 +1,67 @@
+﻿@model ProductsApp.Models.ProductViewModel
+@{
+    Layout = null;
+}
+
+<div class="modal-header">
+    <h5 class="modal-title">Edit @Model.Name</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    <form asp-action="UpdateProductFromModal" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        @**@
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Name, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Price, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Price, new { @class = "form-control", id = "Price" })
+            @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Description, new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.CreatedAt, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.CreatedAt, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+            @Html.ValidationMessageFor(m => m.CreatedAt, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ImageFile, "Upload new image", new { @class = "form-label" })
+            <input asp-for="ImageFile" type="file" class="form-control" id="ImageFile" />
+            @Html.ValidationMessageFor(m => m.ImageFile, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.Label("ImageURL", "Select existing image", new { @class = "form-label" })
+            @Html.DropDownListFor(m => m.ImageURL,
+            new SelectList((IEnumerable<string>)ViewBag.Images ?? Enumerable.Empty<string>()),
+                        "== Select an image ==",
+                        new { @class = "form-select", id = "ImageURL" })
+            @Html.ValidationMessageFor(m => m.ImageURL, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FormattedEstimatedTax, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.FormattedEstimatedTax, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-primary">Update</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+    </form>
+</div>

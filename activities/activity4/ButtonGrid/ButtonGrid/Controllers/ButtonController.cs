@@ -51,5 +51,27 @@ namespace ButtonGrid.Controllers
 
             return RedirectToAction("Index");
         }
+
+        public IActionResult PartialPageUpdate(int id)
+        {
+            ButtonModel btn = buttons.FirstOrDefault(b => b.Id == id);
+            if (btn != null)
+            {
+                btn.ButtonState = (btn.ButtonState + 1) % 4;
+                btn.ButtonImage = buttonImages[btn.ButtonState];
+            }
+            return PartialView("_Button", btn);
+        }
+
+        public IActionResult RightClickPartialPageUpdate(int id)
+        {
+            ButtonModel btn = buttons.FirstOrDefault(b => b.Id == id);
+            if (btn != null)
+            {
+                btn.ButtonState = (btn.ButtonState + 3) % 4;
+                btn.ButtonImage = buttonImages[btn.ButtonState];
+            }
+            return PartialView("_Button", btn);
+        }
     }
 }

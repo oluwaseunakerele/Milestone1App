@@ -11,6 +11,7 @@ namespace ProductsApp.Controllers
         private readonly IProductService _ps;
         private readonly IWebHostEnvironment _wenv;
         private readonly IConfiguration _config;
+        private readonly decimal taxRate;
 
         public HomeController(ILogger<HomeController> logger, IProductService ps, IWebHostEnvironment wenv, IConfiguration config)
         {
@@ -18,6 +19,7 @@ namespace ProductsApp.Controllers
             _ps = ps;
             _wenv = wenv;
             _config = config;
+            taxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
         }
 
         public IActionResult Index()
@@ -35,7 +37,7 @@ namespace ProductsApp.Controllers
         {
             ViewBag.Images = GetImageNames();
 
-            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+            ViewBag.TaxRate = taxRate;
 
             var productViewModel = new ProductViewModel();
             productViewModel.CreatedAt = DateTime.Now;
@@ -58,7 +60,7 @@ namespace ProductsApp.Controllers
             else
             {
                 ViewBag.Images = GetImageNames();
-                ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+                ViewBag.TaxRate = taxRate;
                 return View("ShowCreateProductForm", productViewModel);
             }
         }
@@ -73,7 +75,7 @@ namespace ProductsApp.Controllers
         public async Task<IActionResult> ShowAllProductsGrid()
         {
             ViewBag.Images = GetImageNames();
-            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+            ViewBag.TaxRate = taxRate;
             IEnumerable<ProductViewModel> products = await _ps.GetAllProducts();
             return View(products);
         }
@@ -88,10 +90,45 @@ namespace ProductsApp.Controllers
         public async Task<IActionResult> ShowUpdateProductForm(int id)
         {
             ViewBag.Images = GetImageNames();
-            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+            ViewBag.TaxRate = taxRate;
             ProductViewModel product = await _ps.GetProductById(id);
             return View(product);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> ShowUpdateModal(int id)
+        {
+            var product = await _ps.GetProductById(id);
+
+            ViewBag.Images = GetImageNames();
+            ViewBag.TaxRate = decimal.Parse(_config["ProductMapper:TaxRate"]);
+
+            return PartialView("_EditProductPartial", product);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateProductFromModal(ProductViewModel m)
+        {
+            if (ModelState.IsValid)
+            {
+                if (m.ImageFile != null)
+                {
+                    m.ImageURL = await PerformFileUpload(m);
+                }
+
+                await _ps.UpdateProduct(m);
+
+                ProductViewModel product = await _ps.GetProductById(int.Parse(m.Id));
+                return PartialView("_ProductCard", product);
+            }
+            else
+            {
+                ViewBag.Images = GetImageNames();
+                ViewBag.TaxRate = taxRate;
+                return PartialView("ShowUpdateProductForm", m);
+            }
+        }
+
 
         [HttpPost]
         public async Task<IActionResult> UpdateProduct(ProductViewModel product)

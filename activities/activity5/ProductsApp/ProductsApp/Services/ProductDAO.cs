@@ -149,7 +149,7 @@ namespace ProductsApp.Services
         public async Task UpdateProduct(ProductModel product)
         {
             using SqlConnection conn = new(_cs);
-            SqlCommand cmd = new("UPDATE Products SET Name = @Name, Price = @Price, Description = @Description, CreatedAt = @CreatedAt, ImageURL = @ImagerURL WHERE Id = @Id", conn);
+            SqlCommand cmd = new("UPDATE Products SET Name = @Name, Price = @Price, Description = @Description, CreatedAt = @CreatedAt, ImageURL = @ImageURL WHERE Id = @Id", conn);
             cmd.Parameters.AddWithValue("@Id", product.Id);
             cmd.Parameters.AddWithValue("@Name", product.Name);
             cmd.Parameters.AddWithValue("@Price", product.Price);
