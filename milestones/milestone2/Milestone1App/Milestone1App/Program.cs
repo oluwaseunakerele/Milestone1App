@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using Milestone1App.Data;
 using Milestone1App.Models;
 using Milestone1App.Services;
-using System;
 
 namespace Milestone1App
 {
@@ -13,26 +12,29 @@ namespace Milestone1App
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add MVC controllers and views
+            // MVC views
             builder.Services.AddControllersWithViews();
 
-            // Add Service for game logic
-            builder.Services.AddSingleton<IGameService, GameService>();
+            // Also enable plain controllers for API endpoints
+            builder.Services.AddControllers();
 
-            // Register EF Core DbContext with SQL Server
+            // Game service uses DbContext, so register as scoped
+            builder.Services.AddScoped<IGameService, GameService>();
+
+            // EF Core DbContext
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DockerConnection")));
 
-            // Enable session support (needed for login state)
+            // Session support
             builder.Services.AddSession();
 
-            // Add password hasher for secure password hashing/salting
+            // Password hasher
             builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // Pipeline
             if (!app.Environment.IsDevelopment())
             {
                 app.UseHsts();
@@ -43,12 +45,13 @@ namespace Milestone1App
 
             app.UseRouting();
 
-            // No full Identity auth, but keep session + custom check
             app.UseSession();
-
             app.UseAuthorization();
 
-            // Default route
+            // Map attribute routed API controllers like GameApiController
+            app.MapControllers();
+
+            // Default MVC route for normal pages
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");

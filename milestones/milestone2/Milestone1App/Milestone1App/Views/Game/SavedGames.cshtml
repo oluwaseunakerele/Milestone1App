@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Milestone1App.Models.GameRecord>
+@{
+    ViewData["Title"] = "Saved Games";
+}
+
+<h2 class="text-center mb-3">Saved Games</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-center">No saved games yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Record Id</th>
+                <th>Date Saved</th>
+                <th>User Id</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var g in Model)
+            {
+                <tr>
+                    <td>@g.Id</td>
+                    <td>@g.DateSaved.ToLocalTime()</td>
+                    <td>@g.UserId</td>
+                    <td>
+                        <a asp-action="LoadSavedGame"
+                           asp-route-recordId="@g.Id"
+                           class="btn btn-sm btn-success">
+                            Load
+                        </a>
+
+                        <form asp-action="DeleteSavedGame"
+                              asp-route-recordId="@g.Id"
+                              method="post"
+                              style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

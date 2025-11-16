@@ -20,5 +20,8 @@ namespace Milestone1App.Data
         /// A table of User entities in the database. Each User object in code maps to a row in this table.
         /// </summary>
         public DbSet<User> Users { get; set; }
+
+        public DbSet<GameRecord> Games { get; set; }
+
     }
 }

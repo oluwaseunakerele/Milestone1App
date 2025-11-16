@@ -7,6 +7,13 @@
     <h4 id="timestamp">Last updated: @DateTime.Now.ToLongTimeString()</h4>
 </div>
 
+@if (TempData["SaveMessage"] is string msg)
+{
+    <div class="alert alert-success text-center">
+        @msg
+    </div>
+}
+
 <h3 class="text-center">@Model.Rows x @Model.Cols (@Model.Difficulty)</h3>
 <div id="gameStatus" class="text-center mb-2"></div>
 
@@ -63,7 +70,12 @@
 </div>
 
 <div class="mt-3 text-center">
-    <a href="@Url.Action("StartGame")" class="btn btn-primary">New Game</a>
+    <form asp-action="SaveGame" method="post" style="display:inline">
+        <button type="submit" class="btn btn-success">Save Game</button>
+    </form>
+
+    <a href="@Url.Action("SavedGames")" class="btn btn-secondary ms-2">Saved Games</a>
+    <a href="@Url.Action("StartGame")" class="btn btn-primary ms-2">New Game</a>
 </div>
 
 @section Scripts {
@@ -79,7 +91,7 @@
                 .off("click contextmenu")
                 .on("click", function () {
                     var btn = $(this);
-                    if (btn.data("flagged")) return; // ignore left click on flagged cells
+                    if (btn.data("flagged")) return;
                     sendLeftClick(btn);
                 })
                 .on("contextmenu", function (e) {
@@ -146,3 +158,4 @@
         }
     </script>
 }
+

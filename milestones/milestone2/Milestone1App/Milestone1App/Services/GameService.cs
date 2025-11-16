@@ -1,43 +1,60 @@
-﻿using Milestone1App.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Milestone1App.Data;
+using Milestone1App.Models;
+using Newtonsoft.Json;
 
 namespace Milestone1App.Services
 {
     public interface IGameService
     {
-        /// Starts a new game using the provided settings and records the owner.
+        // Starts a new game using the provided settings and records the owner
         GameState Start(GameSettings settings, string owner);
 
-        /// Gets an existing game by id. Returns null if not found.
+        // Gets an existing game by id, or null if not found
         GameState? Get(int id);
 
-        /// Reveals a cell at row r, col c, updating game state and win/lose as needed.
-        /// Returns list of cells that were affected (for AJAX partial updates).
+        // Reveals a cell at row r, col c and returns the list of updated cells
         List<Cell> Reveal(int id, int r, int c);
 
-        // Toggles flag on a cell. Returns the updated cell.
-        Cell ToggleFlag(int id, int r, int c);
+        // Toggles a flag on a cell and returns the updated cell or null if invalid
+        Cell? ToggleFlag(int id, int r, int c);
 
-        /// Computes a score based on time, board size, and difficulty.
+        // Computes a score based on time, board size, and difficulty
         int ComputeScore(GameState g);
 
-        /// Reveals all mines (for game over display).
+        // Reveals all mines for game over display
         void RevealAllMines(int id);
+
+        // Saves the current game to the database and returns the new record id
+        Task<int> SaveGameAsync(int userId, GameState state);
+
+        // Extra methods for saved games list and loading or deleting
+        Task<List<GameRecord>> GetSavedGamesAsync(int userId);
+        Task<GameState?> LoadSavedGameAsync(int recordId, int userId);
+        Task DeleteSavedGameAsync(int recordId, int userId);
     }
 
     public class GameService : IGameService
     {
-        // In-memory store of games by integer id.
-        // If this is a singleton and can be hit by multiple requests at once,
-        // consider ConcurrentDictionary for thread safety.
-        private readonly Dictionary<int, GameState> _games = new Dictionary<int, GameState>();
+        // Store of games by integer id, shared across requests
+        private static readonly Dictionary<int, GameState> _games = new Dictionary<int, GameState>();
+        private static int _nextId = 1;
 
-        // Simple auto-increment id for new games.
-        private int _nextId = 1;
+        // Database context for saving and loading game records
+        private readonly AppDbContext _db;
+
+        public GameService(AppDbContext db)
+        {
+            _db = db;
+        }
 
         public GameState Start(GameSettings settings, string owner)
         {
-            // Create and initialize a new game.
-            GameState g = new GameState
+            var g = new GameState
             {
                 Id = _nextId++,
                 OwnerUsername = owner,
@@ -45,11 +62,10 @@ namespace Milestone1App.Services
                 Cols = settings.Cols,
                 Difficulty = settings.Difficulty,
                 Board = new Cell[settings.Rows, settings.Cols],
-
                 StartTime = DateTime.UtcNow
             };
 
-            // Allocate each Cell instance in the 2D array.
+            // Allocate each Cell in the grid
             for (int r = 0; r < settings.Rows; r++)
             {
                 for (int c = 0; c < settings.Cols; c++)
@@ -58,7 +74,7 @@ namespace Milestone1App.Services
                     {
                         Row = r,
                         Col = c,
-                        IsMine = false,  
+                        IsMine = false,
                         IsRevealed = false,
                         IsFlagged = false,
                         NeighborNumber = 0
@@ -66,18 +82,16 @@ namespace Milestone1App.Services
                 }
             }
 
-            // Choose mine count based on difficulty and board area.
+            // Decide mine count
             int mines = settings.Difficulty switch
             {
                 Difficulty.Easy => (int)(0.10 * settings.Rows * settings.Cols),
                 Difficulty.Normal => (int)(0.15 * settings.Rows * settings.Cols),
-                _ => (int)(0.20 * settings.Rows * settings.Cols),
+                _ => (int)(0.20 * settings.Rows * settings.Cols)
             };
             g.MineCount = mines;
 
-            Console.WriteLine($"Placing {mines} mines on {settings.Rows}x{settings.Cols} board");
-
-            // Place mines at random empty cells.
+            // Place mines at random locations
             var rand = new Random();
             int placed = 0;
             while (placed < mines)
@@ -88,11 +102,10 @@ namespace Milestone1App.Services
                 {
                     g.Board[r, c].IsMine = true;
                     placed++;
-                    Console.WriteLine($"Placed mine at [{r},{c}]");
                 }
             }
 
-            // Precompute neighbor counts for all non-mine cells.
+            // Precompute neighbor counts
             for (int r = 0; r < g.Rows; r++)
             {
                 for (int c = 0; c < g.Cols; c++)
@@ -104,13 +117,11 @@ namespace Milestone1App.Services
                     {
                         for (int dc = -1; dc <= 1; dc++)
                         {
-                            // Optional optimization: skip the center cell
                             if (dr == 0 && dc == 0) continue;
 
                             int rr = r + dr;
                             int cc = c + dc;
 
-                            // Bounds check before indexing
                             if (rr >= 0 && cc >= 0 && rr < g.Rows && cc < g.Cols)
                             {
                                 if (g.Board[rr, cc].IsMine)
@@ -122,41 +133,31 @@ namespace Milestone1App.Services
                 }
             }
 
-            // Save new game to the in-memory store.
             _games[g.Id] = g;
             return g;
         }
 
-        // Try-get pattern for the in-memory store.
-        public GameState? Get(int id) => _games.TryGetValue(id, out var g) ? g : null;
+        public GameState? Get(int id) =>
+            _games.TryGetValue(id, out var g) ? g : null;
 
-        /// <summary>
-        /// Ran on each cell click to reveal, check if win or loss occurs.
-        /// Uses recursive flood fill to reveal all applicable cells.
-        /// </summary>
-        /// <param name="id">Id of the game being updated.</param>
-        /// <param name="r">Row of the cell that was clicked.</param>
-        /// <param name="c">Column of the cell that was clicked.</param>
-        /// <returns>List of cells that were revealed</returns>
         public List<Cell> Reveal(int id, int r, int c)
         {
             var affectedCells = new List<Cell>();
             var g = Get(id);
-            if (g == null || g.IsOver) 
+            if (g == null || g.IsOver)
                 return affectedCells;
 
             var cell = g.Board[r, c];
 
-            // No work if already revealed or flagged 
-            if (cell.IsRevealed || cell.IsFlagged) 
+            // Nothing to do for revealed or flagged cells
+            if (cell.IsRevealed || cell.IsFlagged)
                 return affectedCells;
 
-            // Reveal current cell
             cell.IsFlagged = false;
             cell.IsRevealed = true;
             affectedCells.Add(cell);
 
-            // If it is a mine, instant loss
+            // Hit a mine
             if (cell.IsMine)
             {
                 g.IsOver = true;
@@ -164,17 +165,16 @@ namespace Milestone1App.Services
                 return affectedCells;
             }
 
-            // Count a safe reveal
             g.RevealedCount++;
 
-            // If zero neighbors, flood-reveal neighbors.
+            // Flood reveal if zero neighbors
             if (cell.NeighborNumber == 0)
             {
                 for (int dr = -1; dr <= 1; dr++)
                 {
                     for (int dc = -1; dc <= 1; dc++)
                     {
-                        if (dr == 0 && dc == 0) continue; // skip center
+                        if (dr == 0 && dc == 0) continue;
 
                         int rr = r + dr;
                         int cc = c + dc;
@@ -192,24 +192,18 @@ namespace Milestone1App.Services
                 }
             }
 
-            // Win condition: all non-mine cells revealed
+            // Check win condition
             int totalSafe = g.Rows * g.Cols - g.MineCount;
             if (g.RevealedCount >= totalSafe)
             {
                 g.IsOver = true;
                 g.IsWin = true;
             }
+
             return affectedCells;
         }
 
-        /// <summary>
-        /// Toggles the flag state on a cell (for right-click functionality).
-        /// </summary>
-        /// <param name="id">Game id</param>
-        /// <param name="r">Row of the cell</param>
-        /// <param name="c">Column of the cell</param>
-        /// <returns>The updated cell</returns>
-        public Cell ToggleFlag(int id, int r, int c)
+        public Cell? ToggleFlag(int id, int r, int c)
         {
             var g = Get(id);
             if (g == null || g.IsOver)
@@ -217,7 +211,6 @@ namespace Milestone1App.Services
 
             var cell = g.Board[r, c];
 
-            // Can only flag unrevealed cells
             if (!cell.IsRevealed)
             {
                 cell.IsFlagged = !cell.IsFlagged;
@@ -226,10 +219,6 @@ namespace Milestone1App.Services
             return cell;
         }
 
-        /// <summary>
-        /// Reveals all mines on the board (called when game is over).
-        /// </summary>
-        /// <param name="id">Game id</param>
         public void RevealAllMines(int id)
         {
             var g = Get(id);
@@ -247,11 +236,6 @@ namespace Milestone1App.Services
             }
         }
 
-        /// <summary>
-        /// Computes the score on game end
-        /// </summary>
-        /// <param name="g">Game state</param>
-        /// <returns></returns>
         public int ComputeScore(GameState g)
         {
             double sec = Math.Max(1, (DateTime.UtcNow - g.StartTime).TotalSeconds);
@@ -264,8 +248,64 @@ namespace Milestone1App.Services
                 _ => 1.0
             };
 
-            // Simple score formula
             return (int)Math.Round((size * diff * 100) / sec);
+        }
+
+        public async Task<int> SaveGameAsync(int userId, GameState state)
+        {
+            // Newtonsoft can handle the Cell[,] board
+            var json = JsonConvert.SerializeObject(state);
+
+            var record = new GameRecord
+            {
+                UserId = userId,
+                DateSaved = DateTime.UtcNow,
+                GameData = json
+            };
+
+            _db.Games.Add(record);
+            await _db.SaveChangesAsync();
+            return record.Id;
+        }
+
+        public async Task<List<GameRecord>> GetSavedGamesAsync(int userId)
+        {
+            return await _db.Games
+                .Where(g => g.UserId == userId)
+                .OrderByDescending(g => g.DateSaved)
+                .ToListAsync();
+        }
+
+        public async Task<GameState?> LoadSavedGameAsync(int recordId, int userId)
+        {
+            var record = await _db.Games
+                .FirstOrDefaultAsync(g => g.Id == recordId && g.UserId == userId);
+
+            if (record == null)
+                return null;
+
+            var state = JsonConvert.DeserializeObject<GameState>(record.GameData);
+            if (state == null)
+                return null;
+
+            // Put it back into the in memory store
+            _games[state.Id] = state;
+            if (state.Id >= _nextId)
+                _nextId = state.Id + 1;
+
+            return state;
+        }
+
+        public async Task DeleteSavedGameAsync(int recordId, int userId)
+        {
+            var record = await _db.Games
+                .FirstOrDefaultAsync(g => g.Id == recordId && g.UserId == userId);
+
+            if (record == null)
+                return;
+
+            _db.Games.Remove(record);
+            await _db.SaveChangesAsync();
         }
     }
 }
